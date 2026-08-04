@@ -12,7 +12,7 @@ The public site loads movies from two places:
 Visitors can always read and filter the combined list. Only the configured admin email can log in and insert new movies or upload poster images.
 
 1. Create a Supabase project.
-2. In **Authentication → Providers → Email**, enable email magic links. Disable public sign-ups after creating your admin user, or keep sign-ups closed and invite/create only your admin account.
+2. In **Authentication → Providers → Email**, enable email/password authentication and disable public sign-ups. Create only the admin user and set its password in Supabase.
 3. In **Authentication → Users**, create or invite the single admin user with your email.
 4. In **Authentication → URL Configuration**, add your deployed site URL, for example:
    - `https://movies.claudiopalominos.com`
@@ -37,13 +37,14 @@ create table public.movies (
   rating numeric,
   tags jsonb not null default '[]'::jsonb,
   notes text,
+  details jsonb not null default '{}'::jsonb,
   blog jsonb
 );
 
 alter table public.movies enable row level security;
 ```
 
-6. Add row-level security policies for public reads and admin-only inserts. Replace `YOUR_EMAIL@example.com` with your real email:
+6. Add row-level security policies for public reads and admin-only inserts. Replace with your real email:
 
 ```sql
 create policy "Public movie reads"
@@ -95,7 +96,7 @@ const ADMIN_EMAIL = 'YOUR_EMAIL@example.com';
 const MOVIES_TABLE = 'movies';
 ```
 
-11. Deploy the site. Visitors will see movies from `data/movies.json` plus any rows in Supabase. Log in with the approved admin email, click **Add movie**, optionally upload a poster, then click **Add movie to Supabase**.
+11. Deploy the site. Visitors will see movies from `data/movies.json` plus any rows in Supabase. Log in with email and its Supabase password, click **Add movie**, enter the required title/director/year lines, optionally add custom `#field: value` details and a poster, then save.
 
 > The email check in the browser is only for hiding the admin interface. The Supabase RLS policies above are the real protection that prevents other users from writing movies or uploading images.
 
@@ -162,3 +163,16 @@ using (
   and auth.jwt() ->> 'email' = 'YOUR_EMAIL@example.com'
 );
 ```
+
+
+Existing projects can add the custom details column with:
+
+```sql
+alter table public.movies add column if not exists details jsonb not null default '{}'::jsonb;
+```
+
+## Optional Cloudflare poster fallback
+
+Poster files are uploaded to Supabase Storage first. To fall back to Cloudflare when that upload fails, deploy an authenticated upload Worker backed by R2 and set `CLOUDFLARE_POSTER_ENDPOINT` in `index.html` to its upload URL. The endpoint must accept `PUT /<filename>` and return JSON shaped as `{ "url": "https://..." }`. Leave the constant empty to use Supabase Storage only.
+
+Account requests from non-admin email addresses use FormSubmit and are delivered to email. The first submission may require FormSubmit activation by email.
