@@ -407,5 +407,13 @@
     "rating": null,
     "tags": [],
     "notes": ""
+  },
+  {
+    "title": "Sentimental Value",
+    "year": 2025,
+    "watched_date": "2026-12-31",
+    "director": [
+      "Joachim Trier"
+    ]
   }
 ]
