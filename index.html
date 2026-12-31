@@ -4,191 +4,37 @@
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <title>Movies I watched — Watch Log</title>
-  <link rel="icon" href="favicon.ico" />
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-
-
-<style>
-  :root{
-    --primary:#1A56DB;
-    --primary-600:#1548B5;
-    --bg:#F2F4F7;
-    --surface:#FFFFFF;
-    --card:#F7FAFF;
-    --text:#0B1220;
-    --muted:#475467;
-    --border:#D0D5DD;
-    --border-strong:#B8C0CC;
-    --shadow:0 8px 22px rgba(16,24,40,.08);
-    --sidebar-w:300px;
-    --card-h:440px;
-    --grid-gap:14px;
-    --poster-bg:color-mix(in srgb, var(--primary) 6%, #fff);
-  }
-
-  html[data-theme="dark"]{
-    --primary:#8FB2FF;
-    --primary-600:#BFD1FF;
-    --bg:#0B1220;
-    --surface:#0F172A;
-    --card:#0F1B35;
-    --text:#E7ECF4;
-    --muted:#A4AFBD;
-    --border:#1F2937;
-    --border-strong:#2B3543;
-    --shadow:0 12px 28px rgba(0,0,0,.45);
-    --poster-bg:color-mix(in srgb, var(--primary) 9%, #0B1220);
-  }
-
-  *{ box-sizing:border-box; }
-  body{
-    margin:0;
-    background:var(--bg);
-    color:var(--text);
-    font-family:Inter, system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial, sans-serif;
-    line-height:1.6;
-    scroll-behavior:smooth;
-  }
-
-  .layout{ display:block; min-height:100vh; padding-bottom:40px; }
-  .sidebar{ background:var(--surface); border-right:1px solid var(--border); padding:24px 20px; z-index:10; }
-  @media (min-width: 992px){
-    .layout{ padding-left:var(--sidebar-w); }
-    .sidebar{ position:fixed; top:0; left:0; bottom:0; width:var(--sidebar-w); overflow:auto; }
-  }
-
-  .profile{ display:flex; flex-direction:column; align-items:center; text-align:center; gap:12px; }
-  .avatar{ width:180px; height:120px; border-radius:16px; border:3px solid color-mix(in srgb, var(--primary) 30%, transparent); box-shadow:var(--shadow); object-fit:cover; object-position:center; background:var(--card); }
-  .title{ font-weight:800; font-size:26px; letter-spacing:.2px; }
-  .accent{ color:var(--primary); }
-
-  .navlinks{ margin-top:18px; display:flex; flex-direction:column; gap:6px; }
-  .navlinks a,
-  .navlinks .btn{ display:flex; align-items:center; gap:10px; width:100%; padding:10px 12px; border-radius:12px; color:var(--text); text-decoration:none; border:1px solid transparent; text-align:left; justify-content:flex-start; font:inherit; }
-  .navlinks a:hover,
-  .navlinks .btn:hover
-  .navlinks a[aria-current="true"]{ background:color-mix(in srgb, var(--primary) 10%, transparent); border-color:color-mix(in srgb, var(--primary) 28%, var(--border)); color:var(--primary); }
-  .navlinks .btn.primary{ color:var(--primary); }
-  
-  .content{ padding:24px; }
-  .section{ background:transparent; border:none; box-shadow:none; padding:18px 0 28px; max-width:1100px; margin:0 auto 12px; }
-  .section + .section{ border-top:1px solid var(--border); padding-top:28px; }
-  .section h2{ margin:0 0 10px; font-weight:800; }
-  .muted{ color:var(--muted); }
-
-  .toolbar{ display:flex; flex-wrap:wrap; gap:10px; align-items:center; margin:12px 0 16px; }
-  .toolbar .field{ display:flex; align-items:center; gap:8px; }
-  .input, select, textarea{ border:1px solid var(--border); background:var(--surface); color:var(--text); border-radius:10px; padding:10px 12px; outline:none; min-height:40px; }
-  .input{ flex:1 1 320px; min-width:240px; }
-  .input::placeholder, textarea::placeholder{ color:color-mix(in srgb, var(--muted) 70%, transparent); }
-  .btn{ border:1px solid var(--border); background:var(--surface); color:var(--text); border-radius:10px; padding:10px 12px; cursor:pointer; text-decoration:none; display:inline-flex; align-items:center; justify-content:center; gap:6px; }
-  .btn.primary{ border-color:color-mix(in srgb, var(--primary) 25%, var(--border)); background:color-mix(in srgb, var(--primary) 10%, transparent); color:var(--primary); }
-  .btn:hover{ border-color:var(--border-strong); }
-  .btn:disabled{ opacity:.6; cursor:not-allowed; }
-
-  .grid{ display:grid; grid-template-columns:repeat(auto-fill, minmax(300px, 1fr)); gap:var(--grid-gap); align-items:stretch; }
-  .flip{ cursor:pointer; perspective:1000px; }
-  .flip .card{ height:100%; border:1px solid var(--border); background:var(--card); box-shadow:var(--shadow); border-radius:14px; overflow:hidden; }
-  .flip:hover .card{ border-color:var(--border-strong); box-shadow:0 10px 24px rgba(16,24,40,.12); }
-  .card-inner{ position:relative; width:100%; height:var(--card-h); transform-style:preserve-3d; will-change:transform; transition:transform .6s cubic-bezier(.2,.8,.2,1); }
-  .flip.is-flipped .card-inner{ transform:rotateY(180deg); }
-  .card-face{ position:absolute; inset:0; backface-visibility:hidden; -webkit-backface-visibility:hidden; display:flex; }
-  .card-face.front{ transform:none; }
-  .card-face.back{ transform:rotateY(180deg); }
-  .card-body{ padding:14px; display:flex; flex-direction:column; gap:10px; width:100%; }
-  .card-face.front .poster,
-  .card-face.front .poster-slot{ flex:1 1 auto; min-height:300px; }
-  .card-face.back .card-body{ font-size:.92rem; line-height:1.5; overflow:auto; }
-  .title-row{ display:flex; justify-content:space-between; align-items:flex-start; gap:10px; }
-  .movie-title{ font-weight:800; line-height:1.25; color:var(--text); }
-  a.movie-title{ color:var(--primary); text-decoration:none; }
-  a.movie-title:hover{ text-decoration:underline; }
-  .pill{ font-size:.8rem; padding:3px 8px; border-radius:999px; border:1px solid var(--border); color:var(--muted); background:color-mix(in srgb, var(--card) 70%, #ffffff); }
-  .pill.primary{ border-color:color-mix(in srgb, var(--primary) 25%, var(--border)); color:var(--primary); background:color-mix(in srgb, var(--primary) 10%, transparent); }
-  .meta{ color:var(--muted); font-size:.95rem; }
-  .detail-list{ display:grid; gap:8px; }
-  .omdb-panel{ display:grid; gap:8px; border-top:1px solid var(--border); padding-top:10px; margin-top:2px; }
-  .omdb-actions{ display:flex; flex-wrap:wrap; gap:8px; }
-
-  .detail-item strong{ color:var(--text); }
-  .tags{ display:flex; flex-wrap:wrap; gap:6px; }
-  .poster{ width:100%; aspect-ratio:3 / 4; border-radius:10px; object-fit:cover; background:var(--poster-bg); border:1px solid var(--border); }
-  .poster-slot{ width:100%; aspect-ratio:3 / 4; border-radius:10px; background:var(--poster-bg); border:1px dashed var(--border); display:flex; align-items:center; justify-content:center; color:var(--muted); font-size:.9rem; text-align:center; padding:12px; }
-
-  .movie-list{ display:none; border:1px solid var(--border); border-radius:14px; overflow:hidden; background:var(--surface); box-shadow:var(--shadow); }
-  .movie-list.is-visible{ display:block; }
-  .movie-list table{ width:100%; border-collapse:collapse; }
-  .movie-list th,
-  .movie-list td{ padding:12px 14px; text-align:left; border-bottom:1px solid var(--border); }
-  .movie-list tbody tr:last-child td{ border-bottom:0; }
-  .movie-list th{ font-size:.85rem; color:var(--muted); background:color-mix(in srgb, var(--primary) 6%, transparent); }
-
-
-
-  
-  .toggle{ position:fixed; right:16px; bottom:16px; z-index:1000; border:1px solid var(--border); background:var(--surface); color:var(--text); border-radius:999px; padding:10px 14px; box-shadow:var(--shadow); cursor:pointer; }
-  #loadError{ display:none; color:#B42318; background:#FEF3F2; border:1px solid #FDA29B; border-radius:10px; padding:10px 12px; }
-  :focus-visible{ outline:2px solid var(--primary); outline-offset:2px; border-radius:8px; }
-</style>
+  <link rel="stylesheet" href="style.css">
 </head>
 <body>
-  <div class="layout">
-    <aside class="sidebar">
-      <div class="profile">
-        <img class="avatar" src="images/persona.jpg" alt="Profile" />
-        <div class="title"><span class="accent">MoviesIWatched</span></div>
-        <div class="muted" style="font-size:.95rem">Personal watch log</div>
-      </div>
-      <nav class="navlinks">
-        <a href="#library" aria-current="true">Library</a>
-        <a href="https://clpalomi.github.io/" target="_blank" rel="noopener">About me</a>
-
-      </nav>
-    </aside>
-
-    <main class="content">
-      <section class="section" id="library">
-        <h2>Library</h2>
-        <p class="muted" style="margin-top:-4px">Search, filter, and sort my watched movies.</p>
-
-        <div class="toolbar">
-          <input id="q" class="input" type="search" placeholder="Search title, director, cast, tags…" aria-label="Search" />
-          <div class="field">
-            <label for="yearMin" class="muted">Year</label>
-            <select id="yearMin"></select>
-            <span class="muted">–</span>
-            <select id="yearMax"></select>
-          </div>
-          <div class="field">
-            <label for="sort" class="muted">Sort</label>
-            <select id="sort">
-              <option value="watched_desc">Watched date ↓</option>
-              <option value="year_desc">Year ↓</option>
-              <option value="title_asc">Title A–Z</option>
-              <option value="rating_desc">My rating ↓</option>
-            </select>
-          </div>
-          <button id="btnExport" class="btn">Export CSV</button>
-          <button id="btnListView" class="btn">Show as list</button>
-
-        </div>
-        
-        <div id="grid" class="grid" aria-live="polite"></div>
-        <div id="movieList" class="movie-list" aria-live="polite"></div>
-        <div id="moreWrap" style="text-align:center; margin-top:12px;">
-          <button id="btnMore" class="btn">Show more</button>
-        </div>
-      </section>
-
-      <div id="loadError" role="alert">Could not load the movie data. If you opened the file directly, run a local web server so the browser can fetch <code>data/movies.json</code>.</div>
-    </main>
-  </div>
-
-
-  <button class="toggle" id="themeToggle" aria-label="Toggle theme">🌗 Theme</button>
-
+  <header><nav>
+    <a class="brand" href="./"><span class="mark" aria-hidden="true"></span>Movies I watched</a>
+    <a href="https://clpalomi.github.io/" target="_blank" rel="noopener">About me</a>
+    <button id="btnExport" title="Export CSV" aria-label="Export CSV"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5 M4 16v4h16v-4"/></svg><span>Export CSV</span></button>
+    <button id="themeToggle" aria-label="Toggle dark mode" title="Toggle dark mode"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M21 13A9 9 0 0 1 11 3a9 9 0 1 0 10 10Z"/></svg></button>
+  </nav></header>
+  <main id="library">
+    <div class="heading"><h1>Film diary<span>.</span></h1><span id="count" role="status"></span></div>
+    <div class="toolbar">
+      <label class="search"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M21 21l-5-5 M18 10a8 8 0 1 1-16 0 8 8 0 1 1 16 0"/></svg><input id="q" type="search" placeholder="Search films, directors, cast…" aria-label="Search films"></label>
+      <details><summary><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M3 7h5m4 0h9M3 17h10m4 0h4M8 4v6h4V4zM13 14v6h4v-6z"/></svg><span id="years">Years</span></summary>
+        <div class="range"><label>From<select id="yearMin"></select></label><label>To<select id="yearMax"></select></label>
+        <button id="clearYears">Reset</button></div>
+      </details>
+      <label class="sort"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M7 7l5-5 5 5M12 2v20m-5-5 5 5 5-5"/></svg><select id="sort" aria-label="Sort films">
+        <option value="watched_desc">Recently watched</option>
+        <option value="year_desc">Newest release</option>
+        <option value="title_asc">Title A–Z</option>
+        <option value="rating_desc">Highest rated</option>
+      </select></label>
+      <div class="views"><button id="cards" aria-label="Grid view" title="Grid view"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M3 3h7v7H3z M14 3h7v7h-7z M3 14h7v7H3z M14 14h7v7h-7z"/></svg></button><button id="btnListView" aria-label="List view" title="List view"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M3 5h2m4 0h12M3 12h2m4 0h12M3 19h2m4 0h12"/></svg></button></div>
+    </div>
+    <div id="grid"></div>
+    <div id="empty" hidden>No films match your filters. <button id="reset">Clear filters</button></div>
+    <div id="moreWrap" hidden><button id="btnMore">Show more</button></div>
+    <div id="loadError" role="alert"></div>
+  </main>
+  <dialog aria-labelledby="filmTitle"><form method="dialog"><button aria-label="Close details"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></svg></button></form><div id="info"></div></dialog>
   <script>
 
   const DATA_URL = 'data/movies.json';
@@ -417,10 +263,19 @@
   }
 
   function posterMarkup(movie){
-    if(movie.poster){
-      return `<img class="poster" src="${escapeHtml(movie.poster)}" alt="Image for ${escapeHtml(movie.title)}" loading="lazy" />`;
-    }
-    return '<div class="poster-slot">No external image has been added yet.</div>';
+    const design = (movie.title.length + movie.year) % 6;
+    const image = movie.poster && movie.poster !== 'N/A'
+      ? `<img src="${escapeHtml(movie.poster)}" loading="lazy" alt="" referrerpolicy="no-referrer">` : '';
+    return `<span aria-hidden="true" class="cover c${design}"><b>${escapeHtml(movie.title)}</b><small>${movie.year || ''}</small>${image}</span>`;
+  }
+
+  function movieCard(movie, index){
+    return `<button class="film" data-index="${index}" aria-haspopup="dialog">
+      ${posterMarkup(movie)}
+      <span class="caption"><strong>${escapeHtml(movie.title)}</strong><span>${movie.year || ''}</span></span>
+      <span class="director">${escapeHtml(movie.director.join(', '))}</span>
+      ${movie.blog?.enabled ? '<span class="pill">Journal entry</span>' : ''}
+    </button>`;
   }
 
   function detailItem(label, value){
@@ -428,7 +283,7 @@
     return `<div class="detail-item"><strong>${escapeHtml(label)}:</strong> <span class="meta">${escapeHtml(value)}</span></div>`;
   }
 
-  function movieCard(movie){
+  function movieDetails(movie){
     const directors = movie.director.join(', ');
     const tags = movie.tags.map(tag => `<span class="pill">${escapeHtml(tag)}</span>`).join(' ');
     const blogLink = movie.blog?.enabled ? `blog.html?movie=${encodeURIComponent(movie.blog.slug)}` : '';
@@ -447,63 +302,24 @@
     const omdbPanel = omdbDetails(movie);
 
 
-    return `
-      <article class="flip" data-year="${movie.year || ''}">
-        <div class="card-inner">
-          <div class="card card-face front">
-            <div class="card-body">
-              <div class="title-row">
-                <div>
-                  <div class="movie-title">${escapeHtml(movie.title)}</div>
-                  <div class="meta">${movie.year || 'Year unknown'}${directors ? ` · ${escapeHtml(directors)}` : ''}</div>
-                </div>
-                ${movie.blog?.enabled ? '<span class="pill primary">Blog</span>' : ''}
-              </div>
-              ${posterMarkup(movie)}
-            </div>
-            </div>
-          <div class="card card-face back">
-            <div class="card-body">
-              <div class="title-row">
-                <div>
-                  <div class="movie-title">${escapeHtml(movie.title)}</div>
-                  <div class="meta">${movie.year || 'Year unknown'}</div>
-                </div>
-              </div>
-              <div class="detail-list">${details || '<div class="meta">No extra details have been added for this movie yet.</div>'}</div>
-              ${omdbPanel}
-              ${tags ? `<div class="tags">${tags}</div>` : ''}
-              ${blogButton}
-
-            </div>
-          </div>
-        </div>
-     </article>`;
+    return `${posterMarkup(movie)}<div><h2 id="filmTitle">${escapeHtml(movie.title)}</h2>
+      <p>${movie.year || ''}</p>${details}${omdbPanel}
+      <div class="tags">${tags}</div>${blogButton}</div>`;
   }
 
-  function movieList(list){
-    const rows = list.map(movie => `
-      <tr>
-        <td>${escapeHtml(movie.title)}</td>
-        <td>${movie.year || ''}</td>
-        <td>${escapeHtml(movie.director.join(', '))}</td>
-      </tr>`).join('');
-    return `
-      <table>
-        <thead><tr><th>Title</th><th>Year</th><th>Director(s)</th></tr></thead>
-        <tbody>${rows || '<tr><td colspan="3">No movies match the current filters.</td></tr>'}</tbody>
-      </table>`;
-  }
-
+  let visibleFilms = [];
   function render(){
     const list = applyFilters(RAW);
     const shown = state.listView ? list : list.slice(0, state.visible);
-    $('#grid').innerHTML = state.listView ? '' : shown.map(movieCard).join('');
-    $('#grid').style.display = state.listView ? 'none' : 'grid';
-    $('#movieList').innerHTML = state.listView ? movieList(shown) : '';
-    $('#movieList').classList.toggle('is-visible', state.listView);
-    $('#moreWrap').style.display = !state.listView && list.length > state.visible ? 'block' : 'none';
-    $('#btnListView').textContent = state.listView ? 'Show cards' : 'Show as list';
+    visibleFilms = shown;
+    $('#count').textContent = list.length + (list.length === 1 ? ' film' : ' films');
+    $('#years').textContent = state.yearMin || state.yearMax ? (state.yearMin || '…') + '–' + (state.yearMax || '…') : 'Years';
+    $('#grid').classList.toggle('list',state.listView);
+    $('#grid').innerHTML = shown.map(movieCard).join('');
+    $('#empty').hidden = list.length > 0;
+    $('#moreWrap').hidden = state.listView || list.length <= state.visible;
+    $('#cards').setAttribute('aria-pressed', !state.listView);
+    $('#btnListView').setAttribute('aria-pressed', state.listView);
     hydrateVisibleOmdb(shown);
   }
 
@@ -532,26 +348,42 @@
     URL.revokeObjectURL(link.href);
   }
 
-  function bindCardFlips(){
-    $('#grid').addEventListener('click', event => {
-      if(event.target.closest('[data-no-flip]')) return;
-      const card = event.target.closest('.flip');
-      if(!card) return;
-      $('#grid').querySelectorAll('.flip.is-flipped').forEach(openCard => {
-        if(openCard !== card) openCard.classList.remove('is-flipped');
-      });
-      card.classList.toggle('is-flipped');
-    });
-  }
-
   function bindUI(){
+    const dialog = $('dialog');
+    document.addEventListener('error', event => {
+      if(event.target.matches?.('.cover img')) event.target.remove();
+    }, true);
+    $('#grid').onclick = event => {
+      const card = event.target.closest('.film');
+      if(!card) return;
+      $('#info').innerHTML = movieDetails(visibleFilms[card.dataset.index]);
+      dialog.showModal();
+      dialog.scrollTop = 0;
+    };
+    document.addEventListener('click', e => {
+      if(!e.target.closest('details')) $('details').open = false;
+    });
+    $('details').onkeydown = e => {
+      if(e.key === 'Escape'){ $('details').open = false; $('summary').focus(); }
+    };
+    $('#clearYears').onclick = () => {
+      $('#yearMin').value = $('#yearMax').value = '';
+      state.yearMin = state.yearMax = null;
+      render();
+    };
+    $('#reset').onclick = () => {
+      $('#q').value = state.q = '';
+      $('#clearYears').click();
+      $('#q').focus();
+    };
+    $('#cards').onclick = () => { state.listView = false; render(); };
     $('#q').addEventListener('input', event => { state.q = event.target.value; state.visible = 10; render(); });
     $('#sort').addEventListener('change', event => { state.sort = event.target.value; state.visible = 10; render(); });
     $('#yearMin').addEventListener('change', event => { state.yearMin = Number(event.target.value) || null; state.visible = 10; render(); });
     $('#yearMax').addEventListener('change', event => { state.yearMax = Number(event.target.value) || null; state.visible = 10; render(); });
     $('#btnMore').addEventListener('click', () => { state.visible += 10; render(); });
     $('#btnExport').addEventListener('click', exportCSV);
-    $('#btnListView').addEventListener('click', () => { state.listView = !state.listView; render(); });
+    $('#btnListView').addEventListener('click', () => { state.listView = true; render(); });
   }
 
   function bindTheme(){
@@ -560,10 +392,11 @@
     const root = document.documentElement;
     const apply = theme => {
       root.setAttribute('data-theme', theme);
+      button.setAttribute('aria-pressed', theme === 'dark');
       root.style.colorScheme = theme === 'dark' ? 'dark' : 'light';
     };
     const saved = localStorage.getItem(key);
-    if(saved) apply(saved);
+    apply(saved || (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light'));
     button.addEventListener('click', () => {
       const current = root.getAttribute('data-theme') || (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
       const next = current === 'dark' ? 'light' : 'dark';
@@ -575,7 +408,7 @@
   (async function init(){
     try{
       bindUI();
-      bindCardFlips();
+
       bindTheme();
       RAW = await loadJsonMovies();
       const { min, max } = computeYearBounds(RAW);

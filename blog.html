@@ -4,82 +4,11 @@
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <title>Movie note — Movies I watched</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;700;800&display=swap" rel="stylesheet">
-  <style>
-    :root{
-      --bg:#F7F8FA;
-      --text:#101828;
-      --muted:#667085;
-      --border:#D0D5DD;
-      --accent:#1A56DB;
-      --surface:#FFFFFF;
-    }
-    *{ box-sizing:border-box; }
-    body{
-      margin:0;
-      background:var(--bg);
-      color:var(--text);
-      font-family:Inter, system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial, sans-serif;
-      line-height:1.7;
-    }
-    .page{
-      max-width:760px;
-      margin:0 auto;
-      padding:32px 20px 56px;
-    }
-    .back{
-      color:var(--accent);
-      text-decoration:none;
-      font-weight:700;
-    }
-    .back:hover{ text-decoration:underline; }
-    article{
-      margin-top:28px;
-      background:var(--surface);
-      border:1px solid var(--border);
-      border-radius:18px;
-      padding:28px;
-      box-shadow:0 12px 30px rgba(16,24,40,.08);
-    }
-    h1{
-      font-size:clamp(2rem, 6vw, 4rem);
-      line-height:1;
-      letter-spacing:-.04em;
-      margin:0 0 12px;
-    }
-    .meta{ color:var(--muted); margin:0 0 22px; }
-    .hero{
-      width:100%;
-      aspect-ratio:16 / 9;
-      object-fit:cover;
-      border-radius:14px;
-      border:1px solid var(--border);
-      background:#EEF2FF;
-      margin:6px 0 22px;
-    }
-    .placeholder{
-      display:flex;
-      align-items:center;
-      justify-content:center;
-      color:var(--muted);
-      padding:24px;
-      text-align:center;
-    }
-    .body{
-      white-space:pre-wrap;
-      font-size:1.05rem;
-    }
-    .empty{
-      color:var(--muted);
-      font-style:italic;
-    }
-  </style>
+  <link rel="stylesheet" href="style.css">
 </head>
 <body>
   <main class="page">
-    <a class="back" href="index.html#library">← Back to the movie library</a>
+    <a class="back" href="index.html#library">Back to the movie library</a>
     <article id="entry" aria-live="polite">
       <p class="meta">Loading movie entry…</p>
     </article>
@@ -138,7 +67,7 @@
       if(movie.poster){
         return `<img class="hero" src="${escapeHtml(movie.poster)}" alt="Image for ${escapeHtml(movie.title)}" />`;
       }
-      return '<div class="hero placeholder">No image has been uploaded for this movie yet.</div>';
+      return '';
     }
 
     async function render(){
