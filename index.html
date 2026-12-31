@@ -8,7 +8,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+
 
 <style>
   :root{
@@ -110,8 +110,8 @@
   .meta{ color:var(--muted); font-size:.95rem; }
   .detail-list{ display:grid; gap:8px; }
   .omdb-panel{ display:grid; gap:8px; border-top:1px solid var(--border); padding-top:10px; margin-top:2px; }
-  .omdb-actions, .admin-card-actions{ display:flex; flex-wrap:wrap; gap:8px; }
-  .admin-card-actions{ border-top:1px solid var(--border); padding-top:10px; }
+  .omdb-actions{ display:flex; flex-wrap:wrap; gap:8px; }
+
   .detail-item strong{ color:var(--text); }
   .tags{ display:flex; flex-wrap:wrap; gap:6px; }
   .poster{ width:100%; aspect-ratio:3 / 4; border-radius:10px; object-fit:cover; background:var(--poster-bg); border:1px solid var(--border); }
@@ -125,25 +125,8 @@
   .movie-list tbody tr:last-child td{ border-bottom:0; }
   .movie-list th{ font-size:.85rem; color:var(--muted); background:color-mix(in srgb, var(--primary) 6%, transparent); }
 
-  .admin-panel{ display:none; }
-  .admin-panel.is-visible{ display:block; }
-  .upload-panel{ background:var(--card); border:1px solid var(--border); border-radius:14px; box-shadow:var(--shadow); padding:16px; display:grid; gap:12px; }
-  .upload-grid{ display:grid; gap:10px; grid-template-columns:repeat(auto-fit, minmax(220px, 1fr)); }
-  .upload-grid label,
-  .upload-panel > label{ display:grid; gap:6px; font-weight:600; }
-  .checkbox-row{ display:flex !important; align-items:center; gap:8px; font-weight:600; }
-  .code-output{ min-height:180px; width:100%; font-family:ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size:.9rem; resize:vertical; }
-  .status{ border:1px solid var(--border); border-radius:10px; padding:10px 12px; background:var(--surface); color:var(--muted); }
-  .status.success{ border-color:#12B76A; color:#027A48; background:#ECFDF3; }
-  .status.error{ border-color:#FDA29B; color:#B42318; background:#FEF3F2; }
-  html[data-theme="dark"] .status.success{ background:#052E1A; color:#75E0A7; }
-  html[data-theme="dark"] .status.error{ background:#3B0A0A; color:#FDA29B; }
 
-  .modal{ display:none; position:fixed; inset:0; z-index:2000; background:rgba(11,18,32,.55); align-items:center; justify-content:center; padding:20px; }
-  .modal.is-visible{ display:flex; }
-  .modal-card{ width:min(520px, 100%); background:var(--surface); color:var(--text); border:1px solid var(--border); border-radius:18px; box-shadow:0 18px 60px rgba(0,0,0,.3); padding:20px; }
-  .modal-card h2{ margin:0 0 8px; }
-  .modal-actions{ display:flex; justify-content:flex-end; gap:10px; margin-top:14px; }
+
   
   .toggle{ position:fixed; right:16px; bottom:16px; z-index:1000; border:1px solid var(--border); background:var(--surface); color:var(--text); border-radius:999px; padding:10px 14px; box-shadow:var(--shadow); cursor:pointer; }
   #loadError{ display:none; color:#B42318; background:#FEF3F2; border:1px solid #FDA29B; border-radius:10px; padding:10px 12px; }
@@ -161,8 +144,7 @@
       <nav class="navlinks">
         <a href="#library" aria-current="true">Library</a>
         <a href="https://clpalomi.github.io/" target="_blank" rel="noopener">About me</a>
-        <button id="loginButton" class="btn primary" type="button">Login</button>
-        <button id="logoutButton" class="btn" type="button" hidden>Logout</button>
+
       </nav>
     </aside>
 
@@ -190,7 +172,7 @@
           </div>
           <button id="btnExport" class="btn">Export CSV</button>
           <button id="btnListView" class="btn">Show as list</button>
-          <button id="openAdminPanel" class="btn primary" type="button" hidden>Add movie</button>
+
         </div>
         
         <div id="grid" class="grid" aria-live="polite"></div>
@@ -200,84 +182,21 @@
         </div>
       </section>
 
-      <section class="section admin-panel" id="adminPanel">
-        <h2>Add a movie</h2>
-        <p class="muted" style="margin-top:-4px">Add the required lines, optional details, and a poster if you have one.</p>
-        <form id="movieHelper" class="upload-panel">
-          <div id="authStatus" class="status">Log in to add a movie.</div>
-          <label>Movie information (required)
-            <textarea id="helperCore" class="input" rows="3" required placeholder="Title: Past Lives&#10;Director(s): Celine Song&#10;Year: 2023"></textarea>
-          </label>
-          <label class="checkbox-row">
-            <input id="helperBlogEnabled" type="checkbox" />
-            Create an optional minimalist blog-entry link for this movie
-          </label>
-          <label>Poster (optional)
-            <input id="helperPoster" class="input" type="file" accept="image/*" />
-          </label>
-          <div class="toolbar" style="margin:0">
-            <button id="saveMovie" class="btn primary" type="submit">Add movie</button>
-            <button id="cancelEditMovie" class="btn" type="button" hidden>Cancel edit</button>
-            <span id="helperPosterName" class="muted"></span>
-          </div>
-        </form>
-      </section>
-
       <div id="loadError" role="alert">Could not load the movie data. If you opened the file directly, run a local web server so the browser can fetch <code>data/movies.json</code>.</div>
     </main>
   </div>
 
-  <div class="modal" id="loginModal" role="dialog" aria-modal="true" aria-labelledby="loginTitle">
-    <div class="modal-card">
-      <h2 id="loginTitle">Login</h2>
-      <label>Email
-        <input id="loginEmail" class="input" type="email" autocomplete="email" value="palominos.claudio.a@gmail.com" />
-      </label>
-      <label style="display:grid; gap:6px; margin-top:12px">Password
-        <input id="loginPassword" class="input" type="password" autocomplete="current-password" />
-      </label>
-      <div id="loginStatus" class="status" style="margin-top:12px">Enter your password.</div>
-      <div id="outsiderActions" class="modal-actions" hidden>
-        <button id="retryLogin" class="btn" type="button">Retry</button>
-        <button id="requestAccount" class="btn primary" type="button">Create my own account</button>
-      </div>
-      <div class="modal-actions">
-        <button id="closeLogin" class="btn" type="button">Cancel</button>
-        <button id="passwordLogin" class="btn primary" type="button">Login</button>
-      </div>
-    </div>
-  </div>
 
-  <div class="modal" id="accountModal" role="dialog" aria-modal="true" aria-labelledby="accountTitle">
-    <div class="modal-card">
-      <h2 id="accountTitle">Create my own account</h2>
-      <form action="https://formsubmit.co/palominos.claudio.a@gmail.com" method="POST">
-        <input type="hidden" name="_subject" value="Movies account request" />
-        <input type="hidden" name="_captcha" value="false" />
-        <label>Your email<input id="requestEmail" name="email" class="input" type="email" required /></label>
-        <label style="display:grid; gap:6px; margin-top:12px">Message (optional)<textarea name="message" class="input" rows="3"></textarea></label>
-        <p class="muted">We will reach out to you with news about this.</p>
-        <div class="modal-actions"><button id="closeAccount" class="btn" type="button">Cancel</button><button class="btn primary" type="submit">Send request</button></div>
-      </form>
-    </div>
-  </div>
-  
   <button class="toggle" id="themeToggle" aria-label="Toggle theme">🌗 Theme</button>
 
   <script>
-  const SUPABASE_URL = 'https://YOUR_PROJECT_REF.supabase.co';
-  const SUPABASE_ANON_KEY = 'YOUR_SUPABASE_ANON_KEY';
-  const ADMIN_EMAIL = 'palominos.claudio.a@gmail.com';
-  const POSTER_BUCKET = 'movie-posters';
-  const CLOUDFLARE_POSTER_ENDPOINT = ''; // Optional Worker endpoint used only if Supabase Storage fails.
-  const MOVIES_TABLE = 'movies';
+
   const DATA_URL = 'data/movies.json';
   const OMDB_ENDPOINT = 'https://YOUR_WORKER_SUBDOMAIN.workers.dev/api/omdb';
 
-  const state = { q:'', yearMin:null, yearMax:null, sort:'watched_desc', visible:10, listView:false, posterUrl:'', editingId:null, omdbCache:{}, omdbLoading:new Set() };
+  const state = { q:'', yearMin:null, yearMax:null, sort:'watched_desc', visible:10, listView:false, omdbCache:{}, omdbLoading:new Set() };
   let RAW = [];
-  let supabaseClient = null;
-  let currentUser = null;
+
 
   const $ = (sel, root=document) => root.querySelector(sel);
 
@@ -286,7 +205,7 @@
     year: 'number',
     director: 'string | string[]',
     imdb_id: 'string | null',
-    poster: 'public URL from Supabase Storage or another external image host',
+    poster: 'Repository path or HTTPS image URL',
     genres: 'string[]',
     cast: 'string[]',
     runtime_min: 'number | null',
@@ -356,54 +275,10 @@
     const response = await fetch(DATA_URL, { cache:'no-store' });
     if(!response.ok) throw new Error('Failed to load movies.json');
     const data = await response.json();
-    return data.map(movie => normalizeMovie({ ...movie, source:'movies.json' }));
+    return data.map(normalizeMovie);
   }
 
-  async function loadSupabaseMovies(){
-    if(!supabaseConfigured() || !supabaseClient) return [];
-    const { data, error } = await supabaseClient
-      .from(MOVIES_TABLE)
-      .select('*')
-      .order('watched_date', { ascending:false, nullsFirst:false })
-      .order('created_at', { ascending:false, nullsFirst:false });
-    if(error) throw error;
-    return (data || []).map(movie => normalizeMovie({ ...movie, source:'supabase' }));
-  }
 
-  function movieKey(movie){
-    return movie.id ? `id:${movie.id}` : `${slugify(movie.title)}-${movie.year || ''}-${movie.watched_date || ''}`;
-  }
-
-  function mergeMovies(jsonMovies, supabaseMovies){
-    const merged = new Map();
-    jsonMovies.forEach(movie => merged.set(movieKey(movie), movie));
-    supabaseMovies.forEach(movie => merged.set(movieKey(movie), movie));
-    return [...merged.values()];
-  }
-
-  async function loadData(){
-    const [jsonResult, supabaseResult] = await Promise.allSettled([
-      loadJsonMovies(),
-      loadSupabaseMovies(),
-    ]);
-
-    const jsonMovies = jsonResult.status === 'fulfilled' ? jsonResult.value : [];
-    const supabaseMovies = supabaseResult.status === 'fulfilled' ? supabaseResult.value : [];
-
-    if(jsonResult.status === 'rejected'){
-      console.warn('Could not load movies.json.', jsonResult.reason);
-    }
-    if(supabaseResult.status === 'rejected'){
-      console.warn('Could not load Supabase movies.', supabaseResult.reason);
-      if(supabaseConfigured()) setStatus($('#authStatus'), `Could not load Supabase movies: ${escapeHtml(supabaseResult.reason.message)}`, 'error');
-    }
-
-    const movies = mergeMovies(jsonMovies, supabaseMovies);
-    if(!movies.length && jsonResult.status === 'rejected' && supabaseResult.status === 'rejected'){
-      throw new Error('Could not load movies from movies.json or Supabase.');
-    }
-    return movies;
-  }
 
   function computeYearBounds(list){
     const years = list.map(movie => movie.year).filter(Boolean);
@@ -561,7 +436,7 @@
     const details = [
       detailItem('Director', directors),
       detailItem('Watched', `${fmtDate(movie.watched_date)}${movie.location ? ` · ${movie.location}` : ''}`),
-      movie.rating ? detailItem('My rating', `★ ${movie.rating.toFixed(1)}`) : '',
+      movie.rating != null ? detailItem('My rating', `★ ${movie.rating.toFixed(1)}`) : '',
       movie.runtime_min ? detailItem('Runtime', `${movie.runtime_min} min`) : '',
       movie.genres.length ? detailItem('Genres', movie.genres.join(', ')) : '',
       movie.cast.length ? detailItem('Cast', `${movie.cast.slice(0,8).join(', ')}${movie.cast.length > 8 ? '…' : ''}`) : '',
@@ -570,12 +445,7 @@
       detailItem('Notes', movie.notes || ''),
     ].filter(Boolean).join('');
     const omdbPanel = omdbDetails(movie);
-    const adminActions = movie.source === 'supabase' && isAdmin(currentUser) ? `
-      <div class="admin-card-actions" data-no-flip>
-        <button class="btn" type="button" data-admin-action="edit" data-movie-id="${escapeHtml(movie.id)}">Edit movie</button>
-        ${movie.poster ? `<button class="btn" type="button" data-admin-action="remove-poster" data-movie-id="${escapeHtml(movie.id)}">Remove poster</button>` : ''}
-        <button class="btn" type="button" data-admin-action="delete" data-movie-id="${escapeHtml(movie.id)}">Delete movie</button>
-      </div>` : '';
+
 
     return `
       <article class="flip" data-year="${movie.year || ''}">
@@ -604,7 +474,7 @@
               ${omdbPanel}
               ${tags ? `<div class="tags">${tags}</div>` : ''}
               ${blogButton}
-              ${adminActions}
+
             </div>
           </div>
         </div>
@@ -682,257 +552,6 @@
     $('#btnMore').addEventListener('click', () => { state.visible += 10; render(); });
     $('#btnExport').addEventListener('click', exportCSV);
     $('#btnListView').addEventListener('click', () => { state.listView = !state.listView; render(); });
-    $('#openAdminPanel').addEventListener('click', () => $('#adminPanel').classList.toggle('is-visible'));
-  }
-
-  function splitFields(value=''){
-    return String(value).split(/\n|[,;](?=\s*#)/).map(part => part.trim()).filter(Boolean);
-  }
-
-  function parseCore(value=''){
-    const lines = String(value).split('\n').map(line => line.trim()).filter(Boolean);
-    const read = (line, label) => line?.replace(new RegExp(`^${label}\\s*:\\s*`, 'i'), '').trim() || '';
-    return { title:read(lines[0], 'title'), director:read(lines[1], '(?:director\\(s\\)|directors?)'), year:Number(read(lines[2], 'year')) || null, valid:lines.length === 3 };
-  }
-
-  function parseExtras(value=''){
-    const fields = {};
-    const notes = [];
-    splitFields(value).forEach(part => {
-      const marked = part.match(/^#?([^:]+):\s*(.+)$/);
-      if(part.startsWith('#') && marked) fields[marked[1].replace(/^#/, '').trim()] = marked[2].trim();
-      else notes.push(part);
-    });
-    return { fields, notes:notes.join('\n') };
-  }
-
-  function helperMovie(){
-    const core = parseCore($('#helperCore').value);
-    const extra = parseExtras($('#helperExtra').value);
-    const file = $('#helperPoster').files?.[0];
-    const slug = slugify(`${core.title} ${core.year || ''}`);
-    const ext = file?.name?.split('.').pop()?.toLowerCase() || 'jpg';
-    return { valid:core.valid && core.title && core.director && core.year, file, posterName:`${slug}.${ext}`, movie:{
-      title:core.title,
-      year:core.year,
-      director:normalizeList(core.director),
-      poster:state.posterUrl,
-      notes:extra.notes,
-      details:extra.fields,
-      slug
-    }};
-  }
-
-  function updateHelper(){
-    const { file } = helperMovie();
-    $('#helperPosterName').textContent = file ? file.name : 'No poster selected.';
-    $('#saveMovie').textContent = state.editingId ? 'Update movie' : 'Add movie';
-    $('#cancelEditMovie').hidden = !state.editingId;
-  }
-
-  function supabaseConfigured(){
-    return SUPABASE_URL.startsWith('https://') && !SUPABASE_URL.includes('YOUR_PROJECT_REF') && !SUPABASE_ANON_KEY.includes('YOUR_SUPABASE_ANON_KEY') && !ADMIN_EMAIL.includes('YOUR_EMAIL');
-  }
-
-  function setStatus(element, message, type=''){
-    element.innerHTML = message;
-    element.className = `status${type ? ` ${type}` : ''}`;
-  }
-
-  function isAdmin(user){
-    return Boolean(user?.email && user.email.toLowerCase() === ADMIN_EMAIL.toLowerCase());
-  }
-
-  async function refreshAuthUI(){
-    const admin = isAdmin(currentUser);
-    $('#loginButton').hidden = admin;
-    $('#logoutButton').hidden = !admin;
-    $('#openAdminPanel').hidden = !admin;
-    $('#adminPanel').classList.toggle('is-visible', admin && $('#adminPanel').classList.contains('is-visible'));
-    if(admin){
-      setStatus($('#authStatus'), `Logged in as ${escapeHtml(currentUser.email)}. You can add movies to Supabase.`, 'success');
-    }else if(supabaseConfigured()){
-      setStatus($('#authStatus'), 'Log in as admin to add movies.');
-    }
-    if(RAW.length) render();
-  }
-
-  function initSupabase(){
-    if(!supabaseConfigured() || !window.supabase) return;
-    supabaseClient = window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
-    supabaseClient.auth.getUser().then(({ data }) => {
-      currentUser = data.user;
-      refreshAuthUI();
-    });
-    supabaseClient.auth.onAuthStateChange((_event, session) => {
-      currentUser = session?.user || null;
-      refreshAuthUI();
-    });
-  }
-
-  function showOutsiderActions(show){
-    $('#outsiderActions').hidden = !show;
-    $('#passwordLogin').hidden = show;
-  }
-
-  function bindAuth(){
-    $('#loginButton').addEventListener('click', () => {
-      $('#loginModal').classList.add('is-visible');
-      $('#loginEmail').focus();
-    });
-    $('#closeLogin').addEventListener('click', () => $('#loginModal').classList.remove('is-visible'));
-    $('#logoutButton').addEventListener('click', async () => {
-      if(supabaseClient) await supabaseClient.auth.signOut();
-      currentUser = null;
-      await refreshAuthUI();
-    });
-    $('#passwordLogin').addEventListener('click', async () => {
-      const email = $('#loginEmail').value.trim();
-      if(email.toLowerCase() !== ADMIN_EMAIL){
-        setStatus($('#loginStatus'), 'This login is private. You can retry or request your own account.', 'error');
-        showOutsiderActions(true);
-        return;
-      }
-      if(!supabaseConfigured() || !supabaseClient){
-        setStatus($('#loginStatus'), 'Connect this site to your Supabase project first.', 'error');
-        return;
-      }
-      const { data, error } = await supabaseClient.auth.signInWithPassword({ email, password:$('#loginPassword').value });
-      if(error){ setStatus($('#loginStatus'), escapeHtml(error.message), 'error'); return; }
-      currentUser = data.user;
-      $('#loginModal').classList.remove('is-visible');
-      await refreshAuthUI();
-    });
-    $('#retryLogin').addEventListener('click', () => {
-      $('#loginEmail').value = ADMIN_EMAIL;
-      $('#loginPassword').value = '';
-      showOutsiderActions(false);
-      setStatus($('#loginStatus'), 'Enter your password.');
-      $('#loginPassword').focus();
-    });
-    $('#requestAccount').addEventListener('click', () => {
-      $('#requestEmail').value = $('#loginEmail').value;
-      $('#loginModal').classList.remove('is-visible');
-      $('#accountModal').classList.add('is-visible');
-    });
-    $('#closeAccount').addEventListener('click', () => $('#accountModal').classList.remove('is-visible'));
-  }
-
-
-  function findSupabaseMovie(id){
-    return RAW.find(movie => movie.source === 'supabase' && movie.id === id);
-  }
-
-  function fillHelper(movie){
-    state.editingId = movie.id || null;
-    state.posterUrl = movie.poster || '';
-    $('#helperCore').value = `Title: ${movie.title || ''}\nDirector(s): ${normalizeList(movie.director).join(', ')}\nYear: ${movie.year || ''}`;
-    const fields = Object.entries(movie.details || {}).map(([key,value]) => `#${key}: ${value}`);
-    $('#helperExtra').value = [...fields, movie.notes || ''].filter(Boolean).join('\n');
-    $('#helperPoster').value = '';
-    updateHelper();
-    $('#adminPanel').classList.add('is-visible');
-    $('#adminPanel').scrollIntoView({ behavior:'smooth', block:'start' });
-  }
-
-  function resetHelper(){
-    $('#movieHelper').reset();
-    state.posterUrl = '';
-    state.editingId = null;
-    updateHelper();
-  }
-
-  function storagePathFromPublicUrl(url){
-    if(!url) return '';
-    const marker = `/storage/v1/object/public/${POSTER_BUCKET}/`;
-    const index = url.indexOf(marker);
-    if(index === -1) return '';
-    return decodeURIComponent(url.slice(index + marker.length));
-  }
-
-  async function removePosterForMovie(movie){
-    if(!supabaseConfigured() || !supabaseClient || !isAdmin(currentUser)){
-      setStatus($('#authStatus'), 'Please log in with the approved admin email before changing posters.', 'error');
-      return;
-    }
-    const path = storagePathFromPublicUrl(movie.poster);
-    if(path) await supabaseClient.storage.from(POSTER_BUCKET).remove([path]);
-    const { error } = await supabaseClient.from(MOVIES_TABLE).update({ poster:null }).eq('id', movie.id);
-    if(error){
-      setStatus($('#authStatus'), escapeHtml(error.message), 'error');
-      return;
-    }
-    setStatus($('#authStatus'), `Poster removed for ${escapeHtml(movie.title)}.`, 'success');
-    RAW = await loadData();
-    render();
-  }
-
-  async function deleteMovie(movie){
-    if(!supabaseConfigured() || !supabaseClient || !isAdmin(currentUser)){
-      setStatus($('#authStatus'), 'Please log in with the approved admin email before deleting movies.', 'error');
-      return;
-    }
-    if(!window.confirm(`Delete “${movie.title}” from Supabase? This cannot be undone.`)) return;
-    const path = storagePathFromPublicUrl(movie.poster);
-    if(path) await supabaseClient.storage.from(POSTER_BUCKET).remove([path]);
-    const { error } = await supabaseClient.from(MOVIES_TABLE).delete().eq('id', movie.id);
-    if(error){
-      setStatus($('#authStatus'), escapeHtml(error.message), 'error');
-      return;
-    }
-    setStatus($('#authStatus'), `${escapeHtml(movie.title)} was deleted from Supabase.`, 'success');
-    if(state.editingId === movie.id) resetHelper();
-    RAW = await loadData();
-    render();
-  }
-
-  function bindAdminCardActions(){
-    $('#grid').addEventListener('click', async event => {
-      const button = event.target.closest('[data-admin-action]');
-      if(!button) return;
-      const movie = findSupabaseMovie(button.dataset.movieId);
-      if(!movie) return;
-      if(!isAdmin(currentUser)){
-        setStatus($('#authStatus'), 'Log in as admin to change Supabase movies.', 'error');
-        return;
-      }
-      if(button.dataset.adminAction === 'edit') fillHelper(movie);
-      if(button.dataset.adminAction === 'remove-poster') await removePosterForMovie(movie);
-      if(button.dataset.adminAction === 'delete') await deleteMovie(movie);
-    });
-  }
-    
- async function uploadPoster(file, posterName){
-    if(!file) return '';
-    const result = await supabaseClient.storage.from(POSTER_BUCKET).upload(posterName, file, { upsert:true, contentType:file.type || 'image/jpeg' });
-    if(!result.error) return supabaseClient.storage.from(POSTER_BUCKET).getPublicUrl(posterName).data.publicUrl;
-    if(!CLOUDFLARE_POSTER_ENDPOINT) throw result.error;
-    const response = await fetch(`${CLOUDFLARE_POSTER_ENDPOINT}/${encodeURIComponent(posterName)}`, { method:'PUT', headers:{'content-type':file.type || 'image/jpeg'}, body:file });
-    if(!response.ok) throw new Error('Poster upload failed in Supabase and Cloudflare.');
-    return (await response.json()).url;
-  }
-
-  async function saveMovie(event){
-    event?.preventDefault();
-    const { movie, file, posterName, valid } = helperMovie();
-    if(!isAdmin(currentUser)){ setStatus($('#authStatus'), 'Log in before adding a movie.', 'error'); return; }
-    if(!valid){ setStatus($('#authStatus'), 'Enter exactly three complete lines: title, director(s), and year.', 'error'); return; }
-    try{
-      if(file) movie.poster = await uploadPoster(file, posterName);
-      else if(state.posterUrl) movie.poster = state.posterUrl;
-      const query = state.editingId ? supabaseClient.from(MOVIES_TABLE).update(movie).eq('id', state.editingId) : supabaseClient.from(MOVIES_TABLE).insert([movie]);
-      const { error } = await query;
-      if(error) throw error;
-      setStatus($('#authStatus'), `${escapeHtml(movie.title)} was saved.`, 'success');
-      resetHelper(); RAW = await loadData(); render();
-    }catch(error){ setStatus($('#authStatus'), escapeHtml(error.message), 'error'); }
-  }
-
-  function bindHelper(){
-    $('#movieHelper').addEventListener('input', updateHelper);
-    $('#movieHelper').addEventListener('submit', saveMovie);
-    $('#cancelEditMovie').addEventListener('click', resetHelper);
-    updateHelper();
   }
 
   function bindTheme(){
@@ -957,21 +576,17 @@
     try{
       bindUI();
       bindCardFlips();
-      bindAdminCardActions();
-      bindHelper();
       bindTheme();
-      bindAuth();
-      initSupabase();
-      await refreshAuthUI();
-      RAW = await loadData();
+      RAW = await loadJsonMovies();
       const { min, max } = computeYearBounds(RAW);
       populateYearSelects(min, max);
       render();
     }catch(error){
       console.error(error);
       $('#loadError').style.display = 'block';
-      $('#loadError').textContent = 'Could not load movies from movies.json or Supabase.';
+      $('#loadError').textContent = 'Could not load movies from movies.json.';
     }
+
   })();
   </script>
 </body>
