@@ -20,7 +20,7 @@ jobs:
       github.triggering_actor == 'clpalomi'
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v6
       - name: Validate and append
         env:
           MOVIE: ${{ inputs.movie }}

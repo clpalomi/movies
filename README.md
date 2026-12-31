@@ -54,3 +54,8 @@ Run workflow** on main. Existing posters are skipped. Check the log for unmatche
 titles. Add an IMDb ID for ambiguous or translated titles and rerun. No commit
 is made if nothing changes or the backfill fails. Run after pending additions
 finish to avoid competing pushes. Visitors load images directly from the image host.
+
+If OMDb rejects the key, follow the activation link in the OMDb email, then
+update the repository secret with the key alone. Start a new **Fill missing
+posters** run on main. If the request limit is reached, wait for the quota to
+reset. Never paste the key into a workflow input, issue, or tracked file.
