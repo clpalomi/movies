@@ -10,7 +10,7 @@ root for local development. No database, login service or site build is required
    Optional posters can use an HTTPS URL or a file you commit to `posters/`.
    All submitted information, including notes and locations, will be public.
 2. Select **Copy movie for GitHub**, then **Open GitHub Actions**.
-3. Sign in as `clpalomi`. Choose **Run workflow** on **main**,
+3. Sign in. Choose **Run workflow** on **main**,
    paste the single JSON object and confirm. Check the run before submitting again.
 
 The unlinked editor is publicly readable. It has no credentials or upload API.
