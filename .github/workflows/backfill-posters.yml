@@ -1,0 +1,48 @@
+name: Fill missing posters
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  pages: write
+
+jobs:
+  backfill:
+    if: >-
+      github.repository == 'clpalomi/movies' &&
+      github.ref == 'refs/heads/main' &&
+      github.actor == 'clpalomi' &&
+      github.triggering_actor == 'clpalomi'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Find missing posters
+        env:
+          OMDB_API_KEY: ${{ secrets.OMDB_API_KEY }}
+        run: python3 scripts/posters.py
+      - name: Check for updates
+        id: changes
+        run: |
+          if ! git diff --quiet -- data/movies.json; then
+            echo "updated=true" >> "$GITHUB_OUTPUT"
+          fi
+      - name: Commit watch log
+        if: steps.changes.outputs.updated == 'true'
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data/movies.json
+          git commit -m "Fill missing movie posters"
+          git push origin HEAD:main
+      # Bot pushes do not trigger the usual branch-based Pages build.
+      - name: Request a branch-based GitHub Pages build
+        if: steps.changes.outputs.updated == 'true'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          if ! mode=$(gh api "repos/$GITHUB_REPOSITORY/pages" --jq .build_type); then
+            echo "::warning::Movie committed. Check Pages settings if a rebuild is needed."
+          elif [ "$mode" = legacy ]; then
+            gh api --method POST "repos/$GITHUB_REPOSITORY/pages/builds" ||
+              echo "::warning::Movie committed. Request a Pages rebuild manually."
+          fi

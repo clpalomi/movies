@@ -1,5 +1,6 @@
 """Append one watch event from stdin, preserving existing JSON formatting."""
 import json
+import re
 import sys
 from datetime import date
 from pathlib import Path
@@ -8,7 +9,7 @@ from pathlib import Path
 def validate(movie):
     if not isinstance(movie, dict):
         raise ValueError("Expected one movie object")
-    allowed = {"title", "year", "watched_date", "director", "genres", "tags",
+    allowed = {"imdb_id", "title", "year", "watched_date", "director", "genres", "tags",
                "rating", "poster", "location", "notes", "blog"}
     if movie.keys() - allowed:
         raise ValueError("Unexpected movie fields")
@@ -29,6 +30,8 @@ def validate(movie):
     rating = movie.get("rating", 0)
     if type(rating) not in (int, float) or not 0 <= rating <= 10:
         raise ValueError("Invalid rating")
+    if "imdb_id" in movie and not re.fullmatch(r"tt[0-9]{7,10}", str(movie["imdb_id"])):
+        raise ValueError("Expected IMDb ID such as tt13238346")
     if "poster" in movie and not movie["poster"].startswith(("https://", "posters/")):
         raise ValueError("Expected HTTPS or a posters/ path")
     if "blog" in movie and movie["blog"] != {"enabled": True, "body": movie.get("notes", "")}:

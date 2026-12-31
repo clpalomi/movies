@@ -25,6 +25,10 @@ jobs:
         env:
           MOVIE: ${{ inputs.movie }}
         run: python3 scripts/add_movie.py <<< "$MOVIE"
+      - name: Find missing posters
+        env:
+          OMDB_API_KEY: ${{ secrets.OMDB_API_KEY }}
+        run: python3 scripts/posters.py --latest
       - name: Commit watch log
         run: |
           git config user.name "github-actions[bot]"

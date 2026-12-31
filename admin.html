@@ -40,7 +40,8 @@
         <label>Location<input class="input" name="location"></label>
         <label>Genres<input class="input" name="genres" placeholder="Drama, Romance"></label>
         <label>Tags<input class="input" name="tags" placeholder="Separate with commas"></label>
-        <label>Poster path or URL<input class="input" name="poster" placeholder="posters/movie.jpg or https://…" pattern="(posters/|https://).+"></label>
+        <label>IMDb ID (optional)<input class="input" name="imdb_id" placeholder="tt13238346" pattern="tt[0-9]{7,10}"></label>
+        <label>Poster override<input class="input" name="poster" placeholder="Automatic via OMDb" pattern="(posters/|https://).+"></label>
       </div>
       <label>Notes<textarea class="input" name="notes" rows="4"></textarea></label>
       <label class="checkbox-row"><input type="checkbox" name="blog"> Show notes as a blog post</label>

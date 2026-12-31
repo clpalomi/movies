@@ -403,7 +403,7 @@
     if(!omdb){
       return omdbConfigured()
         ? '<div class="omdb-panel"><div class="meta">Loading OMDb details…</div></div>'
-        : '<div class="omdb-panel"><div class="meta">Configure the Cloudflare OMDb endpoint to enrich this card.</div></div>';
+        : '';
     }
     const sourceUrl = omdbSourceUrl(movie, omdb);
     const rows = [

@@ -41,3 +41,16 @@ root with Python 3.10+. Review the diff and commit through your usual pull reque
   For private histories or independent accounts, separate films from watch
   events and add authenticated per-user access rules in Supabase or another
   backend. Export only public entries into the static catalog.
+
+## Automatic posters
+
+Save your activated OMDb key as the repository Actions secret `OMDB_API_KEY`.
+Leave the poster override empty in the editor. The add workflow looks up the
+new entry by optional IMDb ID or by title and release year. It stores only the
+poster URL. A missing key or service outage still lets the movie be saved.
+
+To fill gaps, sign in as clpalomi and choose **Actions → Fill missing posters →
+Run workflow** on main. Existing posters are skipped. Check the log for unmatched
+titles. Add an IMDb ID for ambiguous or translated titles and rerun. No commit
+is made if nothing changes or the backfill fails. Run after pending additions
+finish to avoid competing pushes. Visitors load images directly from the image host.
