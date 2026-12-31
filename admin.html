@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="robots" content="noindex,nofollow">
   <meta name="referrer" content="no-referrer">
-  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; base-uri 'none'; form-action 'none'">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; connect-src 'self'; img-src 'self' https: blob:; script-src 'self'; style-src 'self'; base-uri 'none'; form-action 'none'">
   <title>Add a movie · Movies I watched</title>
   <link rel="stylesheet" href="style.css">
   <script defer src="admin.js"></script>
@@ -14,6 +14,7 @@
   <main class="editor">
     <a href="./">Back to library</a>
     <h1>Add a movie</h1>
+    <a href="#posters">Manage posters ↓</a>
     <p>This page prepares a draft in your browser. Publishing requires confirmation on GitHub as clpalomi. Published notes and locations are public.</p>
     <form id="movieHelper" class="upload-panel">
       <div class="upload-grid">
@@ -26,7 +27,7 @@
         <label>Genres<input class="input" name="genres" placeholder="Drama, Romance"></label>
         <label>Tags<input class="input" name="tags" placeholder="Separate with commas"></label>
         <label>IMDb ID (optional)<input class="input" name="imdb_id" placeholder="tt13238346" pattern="tt[0-9]{7,10}"></label>
-        <label>Poster override<input class="input" name="poster" placeholder="Automatic via OMDb" pattern="(posters/|https://).+"></label>
+        <label>Poster override<input class="input" name="poster" placeholder="OMDb, then TMDB" pattern="(posters/|https://).+"></label>
       </div>
       <label>Notes<textarea class="input" name="notes" rows="4"></textarea></label>
       <label class="checkbox-row"><input type="checkbox" name="blog"> Show notes as a blog post</label>
@@ -38,6 +39,41 @@
         <a class="btn primary" href="https://github.com/clpalomi/movies/actions/workflows/add-movie.yml" target="_blank" rel="noopener noreferrer">Open GitHub Actions ↗</a>
       </div>
     </form>
+    <section id="posters">
+      <h2>Manage posters</h2>
+      <p id="coverage" role="status">Loading films…</p>
+      <progress aria-labelledby="coverage"></progress>
+      <div class="posterTools">
+        <input id="find" class="input" type="search" placeholder="Find a film…" aria-label="Find a film">
+        <label><input id="missing" type="checkbox" checked> Missing only</label>
+      </div>
+      <p>Select a film to preview alternatives or replace a poster. To refresh suggestions, run
+        <a href="https://github.com/clpalomi/movies/actions/workflows/backfill-posters.yml" target="_blank" rel="noopener">Fill missing posters</a>
+        with the change field empty, then reload after deployment.</p>
+      <div id="gallery"></div>
+    </section>
+    <dialog id="picker" aria-labelledby="picked">
+      <button id="closePicker">Close ×</button>
+      <h2 id="picked"></h2>
+      <p id="hint"></p>
+      <div id="choices"></div>
+      <p><a id="lookup" target="_blank" rel="noopener">Search TMDB for more posters ↗</a></p>
+      <label>Public image URL or repository path
+        <input class="input" id="source" placeholder="https://… or posters/title.jpg">
+      </label>
+      <p>Or choose a JPEG, PNG or WebP you have permission to publish. Use a filename without spaces.</p>
+      <input type="file" id="file" aria-label="Choose a local poster" accept="image/jpeg,image/png,image/webp">
+      <p><a href="https://github.com/clpalomi/movies/upload/main/posters" target="_blank" rel="noopener">Upload to GitHub ↗</a> and commit the same file first.</p>
+      <img id="preview" hidden alt="Replacement preview">
+      <button id="prepare" class="btn primary" disabled>Copy poster change</button>
+      <div id="publish" hidden>
+        <p id="message" role="status"></p>
+        <textarea class="input" id="change" readonly aria-label="Poster change JSON"></textarea>
+        <p>Open <a href="https://github.com/clpalomi/movies/actions/workflows/backfill-posters.yml" target="_blank" rel="noopener">Fill missing posters</a>, choose Run workflow on main, paste into Change and confirm.</p>
+      </div>
+    </dialog>
   </main>
+  <footer><a href="https://www.themoviedb.org/"><img width="100" src="images/tmdb.svg" alt="TMDB"></a>
+    This product uses the TMDB API but is not endorsed or certified by TMDB.</footer>
 </body>
 </html>

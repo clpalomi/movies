@@ -42,20 +42,23 @@ root with Python 3.10+. Review the diff and commit through your usual pull reque
   events and add authenticated per-user access rules in Supabase or another
   backend. Export only public entries into the static catalog.
 
-## Automatic posters
+## Automatic posters and manual changes
 
-Save your activated OMDb key as the repository Actions secret `OMDB_API_KEY`.
-Leave the poster override empty in the editor. The add workflow looks up the
-new entry by optional IMDb ID or by title and release year. It stores only the
-poster URL. A missing key or service outage still lets the movie be saved.
+Store the activated OMDb key as `OMDB_API_KEY` and the TMDB v3 API key as
+`TMDB_API_KEY` in GitHub Actions repository secrets. Both workflows run only
+for clpalomi on main. Manual posters take priority, followed by OMDb and then
+TMDB. TMDB can also supply alternatives for films that already have a poster.
+Uncertain TMDB results stay in the public catalog as preview options only.
 
-To fill gaps, sign in as clpalomi and choose **Actions → Fill missing posters →
-Run workflow** on main. Existing posters are skipped. Check the log for unmatched
-titles. Add an IMDb ID for ambiguous or translated titles and rerun. No commit
-is made if nothing changes or the backfill fails. Run after pending additions
-finish to avoid competing pushes. Visitors load images directly from the image host.
+1. Run **Fill missing posters** with Change empty to fill gaps and refresh
+   cached options. Wait for Pages to rebuild, then open `/admin.html#posters`.
+2. Select a film. Turn off Missing only to replace an existing poster.
+   Check the title and year on the preview. For a different match, search
+   TMDB and paste a public HTTPS image address.
+3. For your own file, preview it and follow Upload to GitHub to commit that
+   file under `posters/` on main. Use a unique filename with no spaces.
+4. Copy the poster change and paste it into Change in **Fill missing posters**.
+   Confirm on main. The workflow rejects stale or ambiguous selections.
 
-If OMDb rejects the key, follow the activation link in the OMDb email, then
-update the repository secret with the key alone. Start a new **Fill missing
-posters** run on main. If the request limit is reached, wait for the quota to
-reset. Never paste the key into a workflow input, issue, or tracked file.
+Only publish images you have permission to use. Remote hosts receive image
+requests. This product uses the TMDB API but is not endorsed or certified by TMDB.

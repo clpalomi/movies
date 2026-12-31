@@ -27,6 +27,7 @@ jobs:
         run: python3 scripts/add_movie.py <<< "$MOVIE"
       - name: Find missing posters
         env:
+          TMDB_API_KEY: ${{ secrets.TMDB_API_KEY }}
           OMDB_API_KEY: ${{ secrets.OMDB_API_KEY }}
         run: python3 scripts/posters.py --latest
       - name: Commit watch log
