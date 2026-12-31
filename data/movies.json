@@ -4,44 +4,76 @@
     "year": 2023,
     "director": "Celine Song",
     "imdb_id": "tt13238346",
-    "genres": ["Drama", "Romance"],
-    "cast": ["Greta Lee", "Teo Yoo", "John Magaro"],
+    "genres": [
+      "Drama",
+      "Romance"
+    ],
+    "cast": [
+      "Greta Lee",
+      "Teo Yoo",
+      "John Magaro"
+    ],
     "runtime_min": 106,
     "watched_date": "2024-02-17",
     "location": "Barcelona, Verdi Park",
     "rating": 8.7,
-    "tags": ["korean", "romance", "friendship"],
-    "notes": "Quiet, lingering. Great score."
+    "tags": [
+      "korean",
+      "romance",
+      "friendship"
+    ],
+    "notes": "Quiet, lingering. Great score.",
+    "poster": "https://m.media-amazon.com/images/M/MV5BYjQyMTNhNjUtN2VmYy00NWRhLTkwOTctMGVmNTBmNDIxYjZhXkEyXkFqcGc@._V1_QL75_UX380_CR0,0,380,562_.jpg"
   },
   {
     "title": "The Zone of Interest",
     "year": 2023,
     "director": "Jonathan Glazer",
     "imdb_id": "tt7160372",
-    "genres": ["Drama", "War"],
-    "cast": ["Christian Friedel", "Sandra Hüller"],
+    "genres": [
+      "Drama",
+      "War"
+    ],
+    "cast": [
+      "Christian Friedel",
+      "Sandra Hüller"
+    ],
     "runtime_min": 105,
     "watched_date": "2024-03-05",
     "location": "Home",
     "rating": 9.0,
-    "tags": ["sound design", "holocaust"],
-    "notes": "Soundscape as protagonist."
+    "tags": [
+      "sound design",
+      "holocaust"
+    ],
+    "notes": "Soundscape as protagonist.",
+    "poster": "https://m.media-amazon.com/images/M/MV5BNjk4MTQ3MGEtZmI4OS00N2NhLWI5ZjgtYWE5ZWVkZGExYTQ1XkEyXkFqcGc@._V1_QL75_UX380_CR0,4,380,562_.jpg"
   },
   {
     "title": "Only Lovers Left Alive",
     "year": 2013,
     "director": "Jim Jarmusch",
     "imdb_id": "tt1714915",
-    "genres": ["Drama", "Romance"],
-    "cast": ["Tilda Swinton", "Tom Hiddleston"],
+    "genres": [
+      "Drama",
+      "Romance"
+    ],
+    "cast": [
+      "Tilda Swinton",
+      "Tom Hiddleston"
+    ],
     "runtime_min": 123,
     "watched_date": "2024-04-12",
     "location": "Home",
     "rating": 8.2,
-    "tags": ["music", "detroit", "tangier"],
-    "notes": "Guitar porn. Mood piece."
+    "tags": [
+      "music",
+      "detroit",
+      "tangier"
+    ],
+    "notes": "Guitar porn. Mood piece.",
+    "poster": "https://m.media-amazon.com/images/M/MV5BMTY0NTQ1NjA0OV5BMl5BanBnXkFtZTgwMDg5NjkzMTE@._V1_QL75_UX380_CR0,0,380,562_.jpg"
   },
-
   {
     "title": "Nosferatu",
     "year": 2024,
@@ -54,7 +86,8 @@
     "location": "",
     "rating": null,
     "tags": [],
-    "notes": ""
+    "notes": "",
+    "poster": "https://m.media-amazon.com/images/M/MV5BY2FhZGE3NmEtNWJjOC00NDI1LWFhMTQtMjcxNmQzZmEwNGIzXkEyXkFqcGc@._V1_QL75_UX380_CR0,0,380,562_.jpg"
   },
   {
     "title": "Parthenope",
@@ -82,7 +115,8 @@
     "location": "",
     "rating": null,
     "tags": [],
-    "notes": ""
+    "notes": "",
+    "poster": "https://m.media-amazon.com/images/M/MV5BODY2YWYwM2YtZTVlNC00MjgyLTgzYTgtNmFmYWE5ZmY1MDM5XkEyXkFqcGc@._V1_QL75_UX380_CR0,0,380,562_.jpg"
   },
   {
     "title": "Mimino",
@@ -124,7 +158,8 @@
     "location": "",
     "rating": null,
     "tags": [],
-    "notes": ""
+    "notes": "",
+    "poster": "https://m.media-amazon.com/images/M/MV5BMDAyY2FhYjctNDc5OS00MDNlLThiMGUtY2UxYWVkNGY2ZjljXkEyXkFqcGc@._V1_QL75_UX380_CR0,4,380,562_.jpg"
   },
   {
     "title": "Eraserhead",
@@ -152,7 +187,8 @@
     "location": "",
     "rating": null,
     "tags": [],
-    "notes": ""
+    "notes": "",
+    "poster": "https://m.media-amazon.com/images/M/MV5BNjliY2UwMjQtYjVlNi00NzExLTg1MDMtMjE2OTYwYjI0NTcxXkEyXkFqcGc@._V1_QL75_UX380_CR0,0,380,562_.jpg"
   },
   {
     "title": "The talented Mr. Ripley",
@@ -166,7 +202,8 @@
     "location": "",
     "rating": null,
     "tags": [],
-    "notes": ""
+    "notes": "",
+    "poster": "https://m.media-amazon.com/images/M/MV5BYzI2ZmU3MWMtZmRlMi00ZmVlLTkwMDMtZmI1YTg4YzcwMDE0XkEyXkFqcGc@._V1_QL75_UX380_CR0,1,380,562_.jpg"
   },
   {
     "title": "Punch-Drunk love",
@@ -180,7 +217,8 @@
     "location": "",
     "rating": null,
     "tags": [],
-    "notes": ""
+    "notes": "",
+    "poster": "https://m.media-amazon.com/images/M/MV5BZTYyMTQ2MDAtMzYzYS00YjZiLWJiNDUtZjEwNzM4YzE1ZDhhXkEyXkFqcGc@._V1_QL75_UY562_CR0,0,380,562_.jpg"
   },
   {
     "title": "Anora",
@@ -194,7 +232,8 @@
     "location": "",
     "rating": null,
     "tags": [],
-    "notes": ""
+    "notes": "",
+    "poster": "https://m.media-amazon.com/images/M/MV5BYThiN2M0NTItODRmNC00NDhlLWFiYTgtMWM2YTEyYzI3ZTY1XkEyXkFqcGc@._V1_QL75_UX380_CR0,0,380,562_.jpg"
   },
   {
     "title": "The Prestige",
@@ -208,7 +247,8 @@
     "location": "",
     "rating": null,
     "tags": [],
-    "notes": ""
+    "notes": "",
+    "poster": "https://m.media-amazon.com/images/M/MV5BM2Y0YmM5MWYtZTYzNi00ZjU5LTlmOGYtZDQ4ODQyMjAzNjQ2XkEyXkFqcGc@._V1_QL75_UX380_CR0,2,380,562_.jpg"
   },
   {
     "title": "The great dictator",
@@ -236,7 +276,8 @@
     "location": "",
     "rating": null,
     "tags": [],
-    "notes": ""
+    "notes": "",
+    "poster": "https://m.media-amazon.com/images/M/MV5BZDUzODNkNGUtNzJjNi00ODFlLTkzMzktMGNkOTIwYWM2YTQzXkEyXkFqcGc@._V1_QL75_UX380_CR0,18,380,562_.jpg"
   },
   {
     "title": "Back to the future",
@@ -250,7 +291,8 @@
     "location": "",
     "rating": null,
     "tags": [],
-    "notes": ""
+    "notes": "",
+    "poster": "https://m.media-amazon.com/images/M/MV5BZmM3ZjE0NzctNjBiOC00MDZmLTgzMTUtNGVlOWFlOTNiZDJiXkEyXkFqcGc@._V1_QL75_UX380_CR0,14,380,562_.jpg"
   },
   {
     "title": "The Gold Rush",
@@ -264,7 +306,8 @@
     "location": "",
     "rating": null,
     "tags": [],
-    "notes": ""
+    "notes": "",
+    "poster": "https://m.media-amazon.com/images/M/MV5BNGU1NjYzYTAtZmY0YS00NWIzLTkzNzUtYzc2ZTIyOTIxZjVhXkEyXkFqcGc@._V1_QL75_UX380_CR0,0,380,562_.jpg"
   },
   {
     "title": "Back to the future II",
@@ -308,12 +351,62 @@
     "tags": [],
     "notes": ""
   },
-
-  { "title": "84 cherry road", "year": null, "director": null, "imdb_id": null, "genres": [], "cast": [], "runtime_min": null, "watched_date": "", "location": "", "rating": null, "tags": [], "notes": "" },
-  { "title": "7 días en la Habana", "year": null, "director": null, "imdb_id": null, "genres": [], "cast": [], "runtime_min": null, "watched_date": "", "location": "", "rating": null, "tags": [], "notes": "" },
-  { "title": "Deads poet society", "year": null, "director": null, "imdb_id": null, "genres": [], "cast": [], "runtime_min": null, "watched_date": "", "location": "", "rating": null, "tags": [], "notes": "" },
-  { "title": "Gipsy times", "year": null, "director": "Emir Kusturica", "imdb_id": null, "genres": [], "cast": [], "runtime_min": null, "watched_date": "", "location": "", "rating": null, "tags": [], "notes": "" },
-
+  {
+    "title": "84 cherry road",
+    "year": null,
+    "director": null,
+    "imdb_id": null,
+    "genres": [],
+    "cast": [],
+    "runtime_min": null,
+    "watched_date": "",
+    "location": "",
+    "rating": null,
+    "tags": [],
+    "notes": ""
+  },
+  {
+    "title": "7 días en la Habana",
+    "year": null,
+    "director": null,
+    "imdb_id": null,
+    "genres": [],
+    "cast": [],
+    "runtime_min": null,
+    "watched_date": "",
+    "location": "",
+    "rating": null,
+    "tags": [],
+    "notes": ""
+  },
+  {
+    "title": "Deads poet society",
+    "year": null,
+    "director": null,
+    "imdb_id": null,
+    "genres": [],
+    "cast": [],
+    "runtime_min": null,
+    "watched_date": "",
+    "location": "",
+    "rating": null,
+    "tags": [],
+    "notes": ""
+  },
+  {
+    "title": "Gipsy times",
+    "year": null,
+    "director": "Emir Kusturica",
+    "imdb_id": null,
+    "genres": [],
+    "cast": [],
+    "runtime_min": null,
+    "watched_date": "",
+    "location": "",
+    "rating": null,
+    "tags": [],
+    "notes": ""
+  },
   {
     "title": "The Effect of Gamma Rays on Man-in-the-Moon Marigolds",
     "year": 1972,
@@ -326,14 +419,65 @@
     "location": "",
     "rating": null,
     "tags": [],
+    "notes": "",
+    "poster": "https://m.media-amazon.com/images/M/MV5BZmIwN2RiNDAtYjJhMy00YWRkLTgxY2MtNGI2YjRlZDRhYTM5XkEyXkFqcGc@._V1_SX300.jpg"
+  },
+  {
+    "title": "Good Fellas",
+    "year": null,
+    "director": null,
+    "imdb_id": null,
+    "genres": [],
+    "cast": [],
+    "runtime_min": null,
+    "watched_date": "",
+    "location": "",
+    "rating": null,
+    "tags": [],
     "notes": ""
   },
-
-  { "title": "Good Fellas", "year": null, "director": null, "imdb_id": null, "genres": [], "cast": [], "runtime_min": null, "watched_date": "", "location": "", "rating": null, "tags": [], "notes": "" },
-  { "title": "Shutter Island", "year": null, "director": null, "imdb_id": null, "genres": [], "cast": [], "runtime_min": null, "watched_date": "", "location": "", "rating": null, "tags": [], "notes": "" },
-  { "title": "Brazo de diamantes", "year": null, "director": null, "imdb_id": null, "genres": [], "cast": [], "runtime_min": null, "watched_date": "", "location": "", "rating": null, "tags": [], "notes": "" },
-  { "title": "The Fabelmans", "year": null, "director": null, "imdb_id": null, "genres": [], "cast": [], "runtime_min": null, "watched_date": "", "location": "", "rating": null, "tags": [], "notes": "" },
-
+  {
+    "title": "Shutter Island",
+    "year": null,
+    "director": null,
+    "imdb_id": null,
+    "genres": [],
+    "cast": [],
+    "runtime_min": null,
+    "watched_date": "",
+    "location": "",
+    "rating": null,
+    "tags": [],
+    "notes": ""
+  },
+  {
+    "title": "Brazo de diamantes",
+    "year": null,
+    "director": null,
+    "imdb_id": null,
+    "genres": [],
+    "cast": [],
+    "runtime_min": null,
+    "watched_date": "",
+    "location": "",
+    "rating": null,
+    "tags": [],
+    "notes": ""
+  },
+  {
+    "title": "The Fabelmans",
+    "year": null,
+    "director": null,
+    "imdb_id": null,
+    "genres": [],
+    "cast": [],
+    "runtime_min": null,
+    "watched_date": "",
+    "location": "",
+    "rating": null,
+    "tags": [],
+    "notes": ""
+  },
   {
     "title": "Titane",
     "year": null,
@@ -348,10 +492,34 @@
     "tags": [],
     "notes": ""
   },
-
-  { "title": "Lars and the real girl", "year": null, "director": null, "imdb_id": null, "genres": [], "cast": [], "runtime_min": null, "watched_date": "", "location": "", "rating": null, "tags": [], "notes": "" },
-  { "title": "Superman", "year": null, "director": null, "imdb_id": null, "genres": [], "cast": [], "runtime_min": null, "watched_date": "", "location": "", "rating": null, "tags": [], "notes": "" },
-
+  {
+    "title": "Lars and the real girl",
+    "year": null,
+    "director": null,
+    "imdb_id": null,
+    "genres": [],
+    "cast": [],
+    "runtime_min": null,
+    "watched_date": "",
+    "location": "",
+    "rating": null,
+    "tags": [],
+    "notes": ""
+  },
+  {
+    "title": "Superman",
+    "year": null,
+    "director": null,
+    "imdb_id": null,
+    "genres": [],
+    "cast": [],
+    "runtime_min": null,
+    "watched_date": "",
+    "location": "",
+    "rating": null,
+    "tags": [],
+    "notes": ""
+  },
   {
     "title": "Gaslight",
     "year": 1944,
@@ -364,7 +532,8 @@
     "location": "",
     "rating": null,
     "tags": [],
-    "notes": ""
+    "notes": "",
+    "poster": "https://m.media-amazon.com/images/M/MV5BMTQxOTQwY2EtZjU0My00NDNlLWExMjUtMDg0ODc0YTYxNjVkXkEyXkFqcGc@._V1_QL75_UX380_CR0,14,380,562_.jpg"
   },
   {
     "title": "Coffee and Cigarettes",
@@ -406,7 +575,8 @@
     "location": "",
     "rating": null,
     "tags": [],
-    "notes": ""
+    "notes": "",
+    "poster": "https://m.media-amazon.com/images/M/MV5BZGZjMjg2NjMtMTc1Mi00ZjhjLTliMDQtYmU5MjU0YzA5YjFiXkEyXkFqcGc@._V1_SX300.jpg"
   },
   {
     "title": "Sentimental Value",
@@ -414,6 +584,7 @@
     "watched_date": "2026-12-31",
     "director": [
       "Joachim Trier"
-    ]
+    ],
+    "poster": "https://m.media-amazon.com/images/M/MV5BNTMwMTk0Y2QtY2VhNy00OGYwLThkMjMtZjkwMGI3MTJiMjAyXkEyXkFqcGc@._V1_QL75_UY562_CR2,0,380,562_.jpg"
   }
 ]
