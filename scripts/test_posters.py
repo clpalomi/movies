@@ -60,3 +60,20 @@ class PosterTests(unittest.TestCase):
                              io.BytesIO(b'{"Response":"True","Year":"2024","Poster":"N/A"}')]
         self.assertEqual(posters.fill(self.path), 0)
         self.assertEqual(json.loads(self.path.read_text()), self.movies)
+
+    @patch("posters.urlopen")
+    def test_http_errors(self, fetch):
+        from urllib.error import HTTPError
+        for reason, message in [("Invalid API key!", "Activate"), ("Request limit reached!", "quota")]:
+            body = io.BytesIO(json.dumps({"Error": reason}).encode())
+            fetch.side_effect = HTTPError("https://example.org/?apikey=private", 401, "", {}, body)
+            with self.assertRaisesRegex(posters.LookupFailed, message) as caught:
+                posters.lookup(self.movies[1], "private")
+            self.assertNotIn("private", str(caught.exception))
+
+    @patch.dict(os.environ, {"OMDB_API_KEY": " https://www.omdbapi.com/?apikey=sample\n"})
+    @patch("posters.urlopen")
+    def test_example_url(self, fetch):
+        fetch.return_value = self.response()
+        self.assertEqual(posters.fill(self.path, latest=True), 0)
+        self.assertEqual(parse_qs(urlsplit(fetch.call_args.args[0]).query)["apikey"], ["sample"])

@@ -5,7 +5,8 @@ import os
 import re
 import sys
 from pathlib import Path
-from urllib.parse import urlencode
+from urllib.error import HTTPError
+from urllib.parse import parse_qs, urlencode, urlsplit
 from urllib.request import urlopen
 
 
@@ -20,17 +21,30 @@ def lookup(movie, key):
     query = {"i": imdb} if imdb else {"t": movie["title"], "y": movie["year"]}
     params = urlencode(dict(query, apikey=key, type="movie"))
     try:
-        with urlopen("https://www.omdbapi.com/?" + params, timeout=10) as response:
-            data = json.load(response)
-    except (OSError, ValueError):
-        # Request exceptions may contain the full URL, including the key.
-        raise LookupFailed from None
+        try:
+            response = urlopen("https://www.omdbapi.com/?" + params, timeout=10)
+        except HTTPError as error:
+            # OMDb also returns JSON for authentication and quota errors.
+            response = error
+        with response:
+            status = getattr(response, "status", 200)
+            try:
+                data = json.load(response)
+            except ValueError:
+                raise LookupFailed(f"Invalid OMDb response (HTTP {status}).") from None
+    except OSError:
+        raise LookupFailed("Could not connect to OMDb. Retry later.") from None
     if not isinstance(data, dict):
-        raise LookupFailed
-    if data.get("Response") != "True":
-        if data.get("Error") in ("Movie not found!", "Incorrect IMDb ID."):
+        raise LookupFailed("Unexpected OMDb response.")
+    if data.get("Response") != "True" or status != 200:
+        reason = str(data.get("Error", "")).lower()
+        if "limit" in reason or status == 429:
+            raise LookupFailed("OMDb request limit reached. Retry after quota reset.")
+        if "api key" in reason or status == 401:
+            raise LookupFailed("OMDb rejected the key. Activate it by email and check OMDB_API_KEY.")
+        if reason in ("movie not found!", "incorrect imdb id.", "too many results."):
             return None
-        raise LookupFailed
+        raise LookupFailed(f"OMDb request failed (HTTP {status}).")
     if imdb and data.get("imdbID") != imdb:
         return None
     if not imdb and str(movie["year"]) != data.get("Year"):
@@ -51,7 +65,10 @@ def fill(path, latest=False):
     if not missing:
         print("No missing posters.")
         return 0
-    key = os.getenv("OMDB_API_KEY")
+    key = os.getenv("OMDB_API_KEY", "").strip()
+    # Accept the example URL from the activation email without visiting it.
+    if key.startswith(("https://", "http://", "apikey=")):
+        key = parse_qs(key.partition("?")[2] if "?" in key else key).get("apikey", [""])[0]
     if not key:
         print("::warning::Set OMDB_API_KEY in GitHub Actions secrets.")
         return 0 if latest else 1
@@ -59,8 +76,8 @@ def fill(path, latest=False):
     for movie in missing:
         try:
             poster = lookup(movie, key)
-        except LookupFailed:
-            print("::warning::OMDb unavailable. Check the API key and quota, then retry.")
+        except LookupFailed as error:
+            print(f"::warning::{error}")
             return 0 if latest else 1
         if poster:
             movie["poster"] = poster
